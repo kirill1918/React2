@@ -1,4 +1,5 @@
 import { Menu } from "../menu/menu";
+import { ReviewForm } from "../ReviewForm/ReviewForm";
 import { Reviews } from "../reviews/reviews";
 
 export const Restaurant = ({restaurantData}) => {
@@ -13,6 +14,7 @@ export const Restaurant = ({restaurantData}) => {
 
             <div>
                 <Reviews reviews = {restaurantData.reviews}></Reviews>
+                <ReviewForm key = {restaurantData.id} />
             </div>
         </div>
     )

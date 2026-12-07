@@ -1,0 +1,16 @@
+.header {
+    height: 50px;
+    background-color: lightgrey;
+    display:flex;
+    align-items: center;
+    justify-content: space-between;
+    box-sizing: border-box;
+    padding: 10px;
+} 
+
+
+.rightSection {
+    display:flex;
+    flex-direction: row;
+    gap: 15px;
+}

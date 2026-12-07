@@ -1,9 +1,11 @@
-export const Counter = ({ value, increment, decrement, min = 0, max = 5 }) => {
+import { Button } from "../app/button/button";
+import styles from './counter.module.css'
+export const Counter = ({value , increment , decrement , min = 0 , max = 5}) => {
     return (
         <>
-            <button onClick={decrement} disabled={value <= min}>-</button>
-            <span>{value}</span>
-            <button onClick={increment} disabled={value >= max}>+</button>
+        <Button onClick = {decrement}>-</Button>
+        <span className= {styles.count}>{value}</span>
+        <Button onClick = {increment}>+</Button>
         </>
-    );
-};
+    )
+} 

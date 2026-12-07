@@ -1,6 +1,13 @@
-import { ReviewForm } from "../ReviewForm/ReviewForm";
+import { use } from "react";
+import { AuthContext } from "../Auth-context/auth";
 
 export const Reviews = ({ reviews }) => {
+  const {user} = use(AuthContext);
+  
+  if (!user) {
+    return null;
+  }
+
   return (
     <div>
       <h3>Отзывы</h3>
@@ -9,7 +16,6 @@ export const Reviews = ({ reviews }) => {
           <li key={review.id}>{review.text}</li>
         ))}
       </ul>
-      <ReviewForm />
     </div>
   );
 };

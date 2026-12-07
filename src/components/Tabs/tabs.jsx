@@ -1,10 +1,12 @@
+import { Button } from "../app/button/button"
+import styles from './tabs.module.css'
 export const Tabs = ({restaurants , onSelect}) => {
     return (
-        <div>
+        <div className = {styles.tabs}>
             {restaurants.map((restaurant)=> {
-                return <button key = {restaurant.id}
+                return <Button key = {restaurant.id}
                 onClick = {() => onSelect(restaurant.id)}
-                >{restaurant.name}</button>
+                >{restaurant.name}</Button>
             })}
         </div>
     )

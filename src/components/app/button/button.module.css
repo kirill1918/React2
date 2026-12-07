@@ -1,0 +1,28 @@
+.root {
+    box-shadow: none;
+    border: none;
+    cursor: pointer;
+    height: 30px;
+    
+
+    &:hover {
+        opacity: 0.9;
+    }
+}
+.dark {
+    background-color: lightsteelblue ;
+} 
+
+.light {
+    background-color: lightsalmon ;
+}
+
+.size500 {
+    font-size: 18px;
+    padding: 8px 16px;
+}
+
+.size400 {
+    font-size: 16px;
+    padding: 7px 14px;
+}

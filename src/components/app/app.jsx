@@ -1,15 +1,17 @@
-import { restaurants } from "../../mock/mock";
-import { Restaurant } from "../restaurant/restaurant";
-
+import { Layout } from "../Layout/Layout"; 
+import { RestaurantTabs } from '../RestaurantTabs/RestaurantTabs';
+import { ThemeProvider } from "../theme-provider/theme-provider";
+import { AuthContextProvider } from "../Auth-context/auth-context";
 
 export const App = () => {
   return (
-    <div>
-      {
-        restaurants.map((data) => {
-            return <Restaurant key={data.id} restaurantData={data}></Restaurant>;
-        })
-      }
-    </div>
+    <AuthContextProvider>
+      <ThemeProvider>
+      <Layout>
+        <RestaurantTabs />
+    </Layout>
+    </ThemeProvider>
+    </AuthContextProvider>
+    
   );
 };
