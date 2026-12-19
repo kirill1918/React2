@@ -1,14 +1,13 @@
-import { DishCounter } from "../DishCounter/DishCounter";
+import { DishContainer } from "./dishContainer";
 
 export const Menu = ({ menu }) => {
   return (
     <div>
       <h3>Меню</h3>
       <ul>
-        {menu.map((dish) => (
-          <li key={dish.id}>
-            <span>{dish.name}</span>
-            <DishCounter min ={0}/>
+        {menu.map((dishId) => (
+          <li key={dishId}>
+            <DishContainer id={dishId} />
           </li>
         ))}
       </ul>

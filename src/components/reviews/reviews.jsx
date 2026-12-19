@@ -1,5 +1,6 @@
 import { use } from "react";
 import { AuthContext } from "../Auth-context/auth";
+import { ReviewContainer } from "./reviewContainer";
 
 export const Reviews = ({ reviews }) => {
   const {user} = use(AuthContext);
@@ -12,8 +13,10 @@ export const Reviews = ({ reviews }) => {
     <div>
       <h3>Отзывы</h3>
       <ul>
-        {reviews.map((review) => (
-          <li key={review.id}>{review.text}</li>
+        {reviews.map((reviewId) => (
+          <li key={reviewId}>
+            <ReviewContainer id = {reviewId} />
+          </li>
         ))}
       </ul>
     </div>

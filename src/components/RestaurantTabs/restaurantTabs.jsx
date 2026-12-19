@@ -1,28 +1,22 @@
 import { Tabs } from "../Tabs/Tabs";
 import { useState } from "react";
-import { Restaurant } from "../restaurant/restaurant";
-import { restaurants } from "../../mock/mock"
+import { useSelector } from "react-redux";
+import { RestaurantContainer } from "../restaurant/restaurant-container";
+import { selectRestaurantIds } from "../../redux/entities/restaurantsSlice";
 
 export const RestaurantTabs = () => {
-    const [id , setId] = useState(restaurants[0].id);
-    const currentRest = restaurants.find(restaurant => restaurant.id === id );
+     const restaurantIds = useSelector(selectRestaurantIds);
+     const [id , setId] = useState(restaurantIds[0]);
 
-    let renderContent;
-
-    if(currentRest) {
-        renderContent = <Restaurant restaurantData={currentRest} />;
-    } else {
-        renderContent = <div>Ресторан не найден {id}</div>;
-    }
-return (
+ return (
     <div>
       <Tabs 
-        restaurants={restaurants} 
+        restaurantIds={restaurantIds} 
         activeId={id}
         onSelect={setId}
       />
       
-      {renderContent}
+      <RestaurantContainer id={id} />
     </div>
   );
 };
